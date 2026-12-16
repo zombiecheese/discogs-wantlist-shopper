@@ -339,10 +339,10 @@ export async function searchMarketplaceByRelease(releaseId: number, auth?: Disco
       await delay(600);
       return listings;
     }
-    console.log(`[discogs] stage1 release=${releaseId} returned 0 listings, falling to stage2`);
+    console.log("[discogs] stage1 release=%s returned 0 listings, falling to stage2", releaseId);
   } catch (err) {
     stage1Error = err;
-    console.error(`[discogs] stage1 release=${releaseId} error:`, err);
+    console.error("[discogs] stage1 release=%s error:", releaseId, err);
   }
 
   // Stage 2: discover listing IDs from sell page and hydrate via listing-get.

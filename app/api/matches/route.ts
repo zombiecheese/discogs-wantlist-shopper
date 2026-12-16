@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         listingsByRelease.set(releaseId, listings);
       } catch (error) {
         // Log error but continue with other releases
-        console.error(`Failed to search marketplace for release ${releaseId}:`, error);
+        console.error("Failed to search marketplace for release:", releaseId, error);
         listingsByRelease.set(releaseId, []);
       }
     }

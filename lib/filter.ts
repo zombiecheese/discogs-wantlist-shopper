@@ -6,7 +6,14 @@ function toConditionGrade(value: string | null): string | null {
   }
 
   const normalized = value.trim().toUpperCase();
-  const inParens = normalized.match(/\(([^)]+)\)/)?.[1]?.trim().toUpperCase();
+  // Linear scan rather than /\(([^)]+)\)/: a regex with a nested quantifier
+  // backtracks polynomially on hostile input such as "((((((((…".
+  const openParen = normalized.indexOf("(");
+  const closeParen = openParen >= 0 ? normalized.indexOf(")", openParen + 1) : -1;
+  const inParens =
+    openParen >= 0 && closeParen > openParen
+      ? normalized.slice(openParen + 1, closeParen).trim()
+      : "";
   if (inParens) {
     return inParens;
   }
