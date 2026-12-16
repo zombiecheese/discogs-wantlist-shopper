@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { getGenrePresentation } from "@/lib/genre-theme";
+import { safeHttpUrl } from "@/lib/safe-url";
 import type { DiscogsWantlistItem, SellerMatch } from "@/lib/types";
 
 type WantlistResponse = {
@@ -1014,7 +1015,9 @@ export default function Home() {
                     </div>
 
                     <div className="listing-list">
-                      {seller.listings.map((listing) => (
+                      {seller.listings.map((listing) => {
+                        const listingUri = safeHttpUrl(listing.uri);
+                        return (
                         <div key={listing.listingId} className="listing">
 
                           <div className="listing-card-grid">
@@ -1052,18 +1055,18 @@ export default function Home() {
                               </div>
                               <div className="meta">
                                 {listing.isMarketplaceAggregate ? (
-                                  listing.uri ? (
+                                  listingUri ? (
                                     <>
                                       <span>Item listing URL unavailable for this release.</span>{" "}
-                                      <a href={listing.uri} target="_blank" rel="noreferrer">
+                                      <a href={listingUri} target="_blank" rel="noreferrer">
                                         Open release marketplace
                                       </a>
                                     </>
                                   ) : (
                                     "Item listing URL unavailable for this release"
                                   )
-                                ) : listing.uri ? (
-                                  <a href={listing.uri} target="_blank" rel="noreferrer">
+                                ) : listingUri ? (
+                                  <a href={listingUri} target="_blank" rel="noreferrer">
                                     Open Discogs listing
                                   </a>
                                 ) : (
@@ -1073,7 +1076,8 @@ export default function Home() {
                             </div>
                           </div>
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 ))}
